@@ -16,7 +16,7 @@ export default function ShellLayout({
         <PageAmbient />
         <div className="relative z-10">
           {homeHero && <div className="home-purple-backdrop hero-panel" aria-hidden />}
-          <HomeTop onHero={Boolean(homeHero)} />
+          <HomeTop />
           {homeHero ? (
             <>
               <div className="relative z-[1] overflow-x-clip">{homeHero}</div>

@@ -95,7 +95,7 @@ export default async function CompaniesPage({ searchParams }: Props) {
     getPrimarySectorCounts({ location: location || undefined }),
   ]);
   const { companies, useOnlyReal, total, totalPages } = result;
-  const { total: catalogTotal, bySector: sectorCounts } = sectorCountsResult;
+  const { total: catalogTotal, byShowcase: showcaseCounts } = sectorCountsResult;
   const activeSectorLabel = sectorSlug
     ? PRIMARY_SECTOR_OPTIONS.find((s) => s.value === sectorSlug)?.shortLabel ?? sectorLabel
     : null;
@@ -120,8 +120,7 @@ export default async function CompaniesPage({ searchParams }: Props) {
       <div className="relative px-4 py-6 sm:px-6 md:py-8">
         <div className="mx-auto max-w-7xl">
           <header className="mb-10 md:mb-12 text-center">
-            <p className="page-eyebrow">Marketplace M&A</p>
-            <h1 className="page-title mt-2 mx-auto max-w-4xl">
+            <h1 className="page-title mx-auto max-w-4xl">
               Empresas en{" "}
               <span className="page-title-highlight">venta</span>
               {activeSectorLabel && (
@@ -132,7 +131,7 @@ export default async function CompaniesPage({ searchParams }: Props) {
               )}
             </h1>
             <p className="page-lead mt-4 max-w-2xl mx-auto">
-              Oportunidades verificadas de adquisición en España. Filtra por sector, ubicación, facturación y EBITDA, y accede a la ficha completa al registrarte.
+              Oportunidades de compra de empresas verificadas en toda España.
             </p>
             {useOnlyReal && (
               <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[var(--brand-primary)]/20 bg-[var(--brand-primary)]/[0.08] px-3.5 py-1.5 text-xs font-semibold text-[var(--brand-primary)]">
@@ -152,7 +151,7 @@ export default async function CompaniesPage({ searchParams }: Props) {
             totalPages={totalPages}
             currentPage={page}
             pageSize={pageSize}
-            sectorCounts={sectorCounts}
+            showcaseCounts={showcaseCounts}
             catalogTotal={catalogTotal}
           />
         </div>

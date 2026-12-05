@@ -142,7 +142,7 @@ function PlanCard({ plan }: { plan: Plan }) {
     <article
       className={`relative flex flex-col rounded-[1.6rem] border bg-white p-7 ${
         plan.featured
-          ? "border-[var(--brand-primary)] shadow-[0_18px_40px_-28px_rgba(145,70,255,0.55)]"
+          ? "border-[var(--brand-primary)]"
           : "border-[var(--brand-primary)]/10"
       }`}
     >

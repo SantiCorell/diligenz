@@ -15,7 +15,7 @@ export default function StatsSection() {
               key={stat.label}
               className={`flex min-h-[7.25rem] flex-col items-center justify-center rounded-2xl px-4 py-6 text-center sm:min-h-[8.25rem] sm:px-5 sm:py-7 ${
                 stat.featured
-                  ? "bg-gradient-to-br from-[var(--gradient-start)] via-[var(--brand-primary)] to-[var(--gradient-end)] text-white shadow-[0_10px_36px_rgb(145_70_255/20%)]"
+                  ? "bg-gradient-to-br from-[var(--gradient-start)] via-[var(--brand-primary)] to-[var(--gradient-end)] text-white"
                   : "bg-[var(--surface-muted)] text-[var(--brand-dark)]"
               }`}
             >

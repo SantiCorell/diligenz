@@ -5,7 +5,9 @@ import type { CompanyMock } from "@/lib/mock-companies";
 import { PRIMARY_SECTOR_OPTIONS } from "@/lib/valuation-sectors";
 import {
   matchesPrimarySector,
+  resolveSectorKey,
   sectorDbValuesForFilter,
+  SHOWCASE_SECTORS,
 } from "@/lib/sector-visual";
 import {
   featuredCutoffDate,
@@ -20,6 +22,7 @@ import {
   parseFinancialAmount,
   type NumericRangeFilter,
 } from "@/lib/parse-financial-amount";
+import { LOCAL_PREVIEW_COMPANIES } from "@/lib/local-preview-companies";
 
 const companyPublicInclude = {
   valuations: { orderBy: { createdAt: "desc" as const }, take: 1 },
@@ -189,8 +192,27 @@ export async function getPublicCompanies(
       pageSize,
     };
   } catch {
-    return emptyResult;
+    return localPreviewListing(opts) ?? emptyResult;
   }
+}
+
+/** Catálogo ficticio solo en desarrollo, cuando la base local no responde. */
+function localPreviewListing(opts: GetPublicCompaniesOpts) {
+  if (process.env.NODE_ENV !== "development") return null;
+  const { page = 1, pageSize = DEFAULT_PAGE_SIZE } = opts;
+  const filtered = LOCAL_PREVIEW_COMPANIES.filter((company) =>
+    companyMatchesFilters(company, opts)
+  );
+  const currentPage = Math.max(1, page);
+  const skip = (currentPage - 1) * pageSize;
+  return {
+    companies: filtered.slice(skip, skip + pageSize),
+    useOnlyReal: false,
+    total: filtered.length,
+    totalPages: Math.max(1, Math.ceil(filtered.length / pageSize)),
+    page: currentPage,
+    pageSize,
+  };
 }
 
 export type FeaturedCompaniesResult = {
@@ -272,10 +294,23 @@ function countByPrimarySector(pool: { sector: string }[]): {
   return { total: pool.length, bySector };
 }
 
+function emptyShowcaseCounts(): Record<string, number> {
+  return Object.fromEntries(SHOWCASE_SECTORS.map((sector) => [sector.slug, 0]));
+}
+
+function countShowcaseSectors(pool: { sector: string }[]): Record<string, number> {
+  const byShowcase = emptyShowcaseCounts();
+  for (const item of pool) {
+    const key = resolveSectorKey(item.sector);
+    if (key in byShowcase) byShowcase[key] += 1;
+  }
+  return byShowcase;
+}
+
 /** Conteos por sector principal para el filtro hero (respeta ubicación si se indica). */
 export async function getPrimarySectorCounts(
   opts: { location?: string } = {}
-): Promise<{ total: number; bySector: Record<string, number> }> {
+): Promise<{ total: number; bySector: Record<string, number>; byShowcase: Record<string, number> }> {
   const { location } = opts;
   const emptyCounts = Object.fromEntries(
     PRIMARY_SECTOR_OPTIONS.map((sector) => [sector.value, 0])
@@ -291,9 +326,13 @@ export async function getPrimarySectorCounts(
       select: { sector: true },
     });
 
-    return countByPrimarySector(rows);
+    return { ...countByPrimarySector(rows), byShowcase: countShowcaseSectors(rows) };
   } catch {
-    return { total: 0, bySector: emptyCounts };
+    if (process.env.NODE_ENV !== "development") {
+      return { total: 0, bySector: emptyCounts, byShowcase: emptyShowcaseCounts() };
+    }
+    const rows = LOCAL_PREVIEW_COMPANIES.map((company) => ({ sector: company.sector }));
+    return { ...countByPrimarySector(rows), byShowcase: countShowcaseSectors(rows) };
   }
 }
 
@@ -308,6 +347,7 @@ export async function getDistinctLocations(): Promise<string[]> {
     });
     return rows.map((r) => r.location).filter(Boolean);
   } catch {
-    return [];
+    if (process.env.NODE_ENV !== "development") return [];
+    return [...new Set(LOCAL_PREVIEW_COMPANIES.map((company) => company.location))].sort();
   }
 }

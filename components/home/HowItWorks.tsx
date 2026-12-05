@@ -191,7 +191,7 @@ export default function HowItWorks() {
               className={`
                 relative shrink-0 rounded-2xl px-5 py-2.5 text-sm font-semibold transition-all duration-300
                 ${role === r
-                  ? "bg-[var(--brand-primary)] text-white shadow-md shadow-[var(--brand-primary)]/20"
+                  ? "bg-[var(--brand-primary)] text-white"
                   : "border border-[var(--brand-primary)]/15 bg-[var(--brand-surface)] text-[var(--brand-dark)] hover:border-[var(--brand-primary)]/30"
                 }
               `}
@@ -234,7 +234,7 @@ export default function HowItWorks() {
                   {/* Card */}
                   <div
                     className={`
-                      relative flex h-full min-h-[220px] w-full flex-col rounded-2xl bg-white/45 p-5 pt-8 text-center shadow-[0_8px_32px_rgba(145,70,255,0.06)] backdrop-blur-md
+                      relative flex h-full min-h-[220px] w-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 pt-8 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)]
                       transition-all duration-300
                       ${i === activeStep
                         ? "ring-2 ring-[var(--brand-primary)]/30 shadow-md flow-card-current"

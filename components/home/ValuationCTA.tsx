@@ -23,7 +23,7 @@ export default function ValuationCTA() {
       />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-[var(--brand-primary)]/95 via-[var(--brand-primary)]/85 to-[var(--brand-bg-mint)]/85 p-8 shadow-[0_20px_60px_rgba(145,70,255,0.15)] backdrop-blur-sm md:p-10 lg:p-12">
+        <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-[var(--brand-primary)] via-[var(--brand-primary)] to-[#b88aff] p-8 md:p-10 lg:p-12">
           <div className="grid items-center gap-8 md:grid-cols-2 md:gap-10">
             <div className="text-white">
               <span className="inline-block rounded-full bg-[var(--brand-bg-mint)] px-3 py-1 text-xs font-semibold text-[var(--brand-dark)]">
@@ -60,7 +60,7 @@ export default function ValuationCTA() {
               </ul>
               <Link
                 href="/sell"
-                className="mt-6 block w-full rounded-2xl bg-[var(--brand-primary)] px-6 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-[var(--brand-primary)]/25 transition hover:opacity-95"
+                className="mt-6 block w-full rounded-2xl bg-white px-6 py-3.5 text-center text-sm font-semibold text-[var(--brand-primary)] transition hover:bg-white/90"
               >
                 Valorar mi empresa ahora
               </Link>

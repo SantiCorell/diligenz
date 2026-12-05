@@ -5,7 +5,7 @@ import TopBar from "@/components/layout/TopBar";
 import Navbar from "@/components/layout/Navbar";
 
 /** Barra «Valora» fija arriba; navbar sticky debajo durante todo el scroll. */
-export default function HomeTop({ onHero = false }: { onHero?: boolean }) {
+export default function HomeTop() {
   const topbarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function HomeTop({ onHero = false }: { onHero?: boolean }) {
   return (
     <>
       <div ref={topbarRef} className="site-topbar-fixed">
-        <TopBar onHero={onHero} />
+        <TopBar />
       </div>
       <div className="site-topbar-spacer" aria-hidden />
       <div className="site-navbar-sticky">

@@ -310,7 +310,7 @@ export default function ServiciosPage() {
                     key={area.id}
                     id={area.id}
                     href={`/servicios?area=${area.id}#calculadora`}
-                    className="group flex flex-col gap-3 rounded-[1.35rem] bg-white p-6 shadow-sm outline-none transition duration-200 hover:-translate-y-1 hover:shadow-[0_20px_40px_-22px_rgba(145,70,255,0.35)] focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2"
+                    className="group flex flex-col gap-3 rounded-[1.35rem] border border-slate-200 bg-white p-6 shadow-sm outline-none transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-16px_rgba(15,23,42,0.18)] focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2"
                     itemScope
                     itemType="https://schema.org/Service"
                     aria-label={`Calcular presupuesto de servicios ${area.title}`}

@@ -34,8 +34,8 @@ export default function HomeFAQ() {
                 key={index}
                 className={`overflow-hidden rounded-2xl border transition ${
                   isOpen
-                    ? "border-[var(--brand-primary)]/20 bg-white/55 shadow-[0_8px_32px_rgba(145,70,255,0.08)] backdrop-blur-md"
-                    : "border-white/50 bg-white/35 backdrop-blur-sm hover:bg-white/45"
+                    ? "border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+                    : "border-slate-200 bg-white hover:border-slate-300"
                 }`}
                 itemScope
                 itemProp="mainEntity"

@@ -84,9 +84,9 @@ export default function PrimarySectorFilter({
             type="button"
             onClick={() => onSectorChange(card.value)}
             aria-pressed={card.active}
-            className={`group flex w-[72%] max-w-[19rem] shrink-0 snap-start flex-col gap-3 rounded-[1.35rem] bg-white p-5 text-left shadow-sm outline-none transition duration-200 hover:-translate-y-1 hover:shadow-[0_20px_40px_-22px_rgba(145,70,255,0.35)] focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 md:w-auto md:max-w-none md:shrink md:snap-align-none ${
+            className={`group flex w-[72%] max-w-[19rem] shrink-0 snap-start flex-col gap-3 rounded-[1.35rem] border border-slate-200 bg-white p-5 text-left shadow-sm outline-none transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-16px_rgba(15,23,42,0.18)] focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 md:w-auto md:max-w-none md:shrink md:snap-align-none ${
               card.active
-                ? "ring-2 ring-[var(--brand-primary)]/35 shadow-[0_12px_32px_-16px_rgba(145,70,255,0.4)]"
+                ? "ring-2 ring-[var(--brand-primary)]/35"
                 : ""
             }`}
           >

@@ -90,6 +90,16 @@ import {
   Zap,
 } from "lucide-react";
 import { PharmacyCross } from "@/components/icons/PharmacyCross";
+import {
+  BrowserCursor,
+  ConstructionMark,
+  ContractPen,
+  ConveyorPackage,
+  GradCap,
+  MedicalBag,
+  PharmacyCapsule,
+  PlateFork,
+} from "@/components/icons/sector-marks";
 
 export type SectorIconPreset = {
   key: string;
@@ -100,7 +110,9 @@ export type SectorIconPreset = {
 /** Iconos disponibles al crear sectores personalizados en admin. */
 export const SECTOR_ICON_PRESETS: SectorIconPreset[] = [
   // Salud y farma
-  { key: "PharmacyCross", label: "Cruz de farmacia", icon: PharmacyCross },
+  { key: "PharmacyCapsule", label: "Farmacia / cápsula", icon: PharmacyCapsule },
+  { key: "PharmacyCross", label: "Farmacia / cápsula", icon: PharmacyCross },
+  { key: "MedicalBag", label: "Salud / maletín", icon: MedicalBag },
   { key: "HeartPulse", label: "Salud / bienestar", icon: HeartPulse },
   { key: "Stethoscope", label: "Medicina / clínica", icon: Stethoscope },
   { key: "Pill", label: "Farmacia / medicamentos", icon: Pill },
@@ -110,6 +122,7 @@ export const SECTOR_ICON_PRESETS: SectorIconPreset[] = [
   { key: "Baby", label: "Infantil / puericultura", icon: Baby },
 
   // Tecnología y digital
+  { key: "BrowserCursor", label: "Tecnología / producto", icon: BrowserCursor },
   { key: "Cpu", label: "Tecnología / software", icon: Cpu },
   { key: "Code2", label: "Desarrollo / IT", icon: Code2 },
   { key: "Server", label: "Infraestructura / cloud", icon: Server },
@@ -130,6 +143,7 @@ export const SECTOR_ICON_PRESETS: SectorIconPreset[] = [
   { key: "CreditCard", label: "Medios de pago", icon: CreditCard },
   { key: "TrendingUp", label: "Crecimiento / bolsa", icon: TrendingUp },
   { key: "BarChart3", label: "Consultoría / analytics", icon: BarChart3 },
+  { key: "ContractPen", label: "Servicios B2B / contrato", icon: ContractPen },
   { key: "Briefcase", label: "Servicios profesionales", icon: Briefcase },
   { key: "Handshake", label: "M&A / intermediación", icon: Handshake },
   { key: "Scale", label: "Legal / abogacía", icon: Scale },
@@ -137,10 +151,12 @@ export const SECTOR_ICON_PRESETS: SectorIconPreset[] = [
   { key: "Users", label: "Recursos humanos", icon: Users },
 
   // Industria y construcción
+  { key: "ConveyorPackage", label: "Industria / producción", icon: ConveyorPackage },
   { key: "Factory", label: "Industria / manufactura", icon: Factory },
   { key: "Cog", label: "Maquinaria / ingeniería", icon: Cog },
   { key: "Wrench", label: "Mantenimiento / taller", icon: Wrench },
   { key: "Hammer", label: "Reformas / oficios", icon: Hammer },
+  { key: "ConstructionMark", label: "Construcción / obra", icon: ConstructionMark },
   { key: "HardHat", label: "Construcción", icon: HardHat },
   { key: "Ruler", label: "Arquitectura / diseño técnico", icon: Ruler },
   { key: "Warehouse", label: "Almacén / depósito", icon: Warehouse },
@@ -153,6 +169,7 @@ export const SECTOR_ICON_PRESETS: SectorIconPreset[] = [
   { key: "Sparkles", label: "Belleza / cosmética", icon: Sparkles },
 
   // Alimentación y hostelería
+  { key: "PlateFork", label: "Hostelería / mesa", icon: PlateFork },
   { key: "UtensilsCrossed", label: "Hostelería / restauración", icon: UtensilsCrossed },
   { key: "ChefHat", label: "Catering / cocina", icon: ChefHat },
   { key: "Coffee", label: "Cafetería / cafés", icon: Coffee },
@@ -177,6 +194,7 @@ export const SECTOR_ICON_PRESETS: SectorIconPreset[] = [
   { key: "Home", label: "Vivienda / residencial", icon: Home },
 
   // Educación y cultura
+  { key: "GradCap", label: "Educación / birrete", icon: GradCap },
   { key: "GraduationCap", label: "Educación / formación", icon: GraduationCap },
   { key: "BookOpen", label: "Editorial / libros", icon: BookOpen },
   { key: "Library", label: "Academia / biblioteca", icon: Library },

@@ -163,7 +163,7 @@ export default function RegisterPage() {
 
             {/* Columna derecha: Formulario */}
             <div className="w-full">
-              <div className="page-card page-card-padded shadow-[0_12px_48px_rgba(145,70,255,0.1)]">
+              <div className="page-card page-card-padded">
                 <h2 className="text-2xl font-bold text-[var(--brand-primary)] mb-6 text-center">
                   Crea tu cuenta
                 </h2>

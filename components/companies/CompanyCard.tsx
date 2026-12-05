@@ -87,11 +87,8 @@ export default function CompanyCard({
       ? formatEuroRange(company.valuationSaleMin, company.valuationSaleMax)
       : null;
 
-  const refLabel = company.reference
-    ? company.reference.startsWith("#")
-      ? company.reference
-      : `# ${company.reference}`
-    : null;
+  const refLabel = company.reference?.replace(/^#\s*/, "") || null;
+  const SectorMark = sectorVisual.icon;
 
   return (
     <div className="company-card-hover-wrap h-full">
@@ -100,49 +97,61 @@ export default function CompanyCard({
           compact ? "gap-3 p-4 sm:p-5" : "gap-3.5 p-5 sm:gap-4 sm:p-6"
         }`}
       >
-        {/* Tags */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-[var(--brand-primary)]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[var(--brand-primary)] sm:text-xs">
-            {sectorVisual.shortLabel}
-          </span>
-          <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-[var(--brand-surface)] px-3 py-1 text-[11px] font-semibold text-slate-700 sm:text-xs">
-            <MapPin className="h-3 w-3 shrink-0 text-red-500/80" aria-hidden />
-            <span className="truncate">{ccaaLabel(company.location)}</span>
-          </span>
-          {refLabel ? (
-            <span className="ml-auto rounded-full border border-slate-200 px-2.5 py-1 font-mono text-[11px] font-bold tracking-wide text-slate-700 sm:text-xs">
-              {refLabel}
-            </span>
-          ) : null}
-          {isLoggedIn ? (
-            <span className={`relative z-10 ${refLabel ? "" : "ml-auto"}`}>
-              <CompanyFavoriteButton
-                companyId={company.id}
-                initialFavorite={isFavorite}
-                variant="icon"
-                size="sm"
-              />
-            </span>
-          ) : null}
+        <div className="flex items-start gap-3">
+          <div
+            className={`flex shrink-0 items-center justify-center rounded-2xl ${sectorVisual.iconBgClass} ${
+              compact ? "h-11 w-11" : "h-14 w-14"
+            }`}
+            aria-hidden
+          >
+            <SectorMark className={compact ? "h-6 w-6" : "h-8 w-8"} strokeWidth={1.35} />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start gap-2">
+              <h3
+                className={`min-w-0 flex-1 font-extrabold leading-snug tracking-tight text-[var(--brand-dark)] ${
+                  compact ? "text-lg sm:text-xl" : "text-xl sm:text-[1.35rem]"
+                }`}
+              >
+                {company.name}
+              </h3>
+              {isLoggedIn ? (
+                <span className="relative z-10 shrink-0">
+                  <CompanyFavoriteButton
+                    companyId={company.id}
+                    initialFavorite={isFavorite}
+                    variant="icon"
+                    size="sm"
+                  />
+                </span>
+              ) : null}
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <span
+                className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide sm:text-[11px] ${sectorVisual.tagClass}`}
+              >
+                {sectorVisual.shortLabel}
+              </span>
+              <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-[var(--brand-surface)] px-2.5 py-1 text-[10px] font-semibold text-slate-700 sm:text-[11px]">
+                <MapPin className="h-3 w-3 shrink-0 text-red-500/80" aria-hidden />
+                <span className="truncate">{ccaaLabel(company.location)}</span>
+              </span>
+              {refLabel ? (
+                <span className="ml-auto font-mono text-[11px] font-bold tracking-wide text-slate-500">
+                  {refLabel}
+                </span>
+              ) : null}
+            </div>
+          </div>
         </div>
 
-        {/* Title + description */}
-        <div className="min-w-0">
-          <h3
-            className={`font-extrabold leading-snug tracking-tight text-[var(--brand-dark)] ${
-              compact ? "text-lg sm:text-xl" : "text-xl sm:text-[1.35rem]"
-            }`}
-          >
-            {company.name}
-          </h3>
-          <p
-            className={`mt-2 leading-relaxed text-slate-600 ${
-              compact ? "line-clamp-2 text-sm" : "line-clamp-2 text-sm sm:text-[15px]"
-            }`}
-          >
-            {descriptionPreview}
-          </p>
-        </div>
+        <p
+          className={`leading-relaxed text-slate-600 ${
+            compact ? "line-clamp-2 text-sm" : "line-clamp-2 text-sm sm:text-[15px]"
+          }`}
+        >
+          {descriptionPreview}
+        </p>
 
         {metrics.length > 0 ? (
           <div

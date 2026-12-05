@@ -66,7 +66,7 @@ export default function BlogTabbedGrid({
           onClick={() => setActiveTab("articulos")}
           className={`rounded-xl px-6 py-3 text-sm font-semibold transition-all ${
             activeTab === "articulos"
-              ? "bg-[var(--brand-primary)] text-white shadow-md shadow-[var(--brand-primary)]/25"
+              ? "bg-[var(--brand-primary)] text-white"
               : "bg-white text-[var(--brand-primary)] border-2 border-[var(--brand-primary)]/30 hover:bg-[var(--brand-primary)]/5"
           }`}
           aria-pressed={activeTab === "articulos"}
@@ -79,7 +79,7 @@ export default function BlogTabbedGrid({
           onClick={() => setActiveTab("casos")}
           className={`rounded-xl px-6 py-3 text-sm font-semibold transition-all ${
             activeTab === "casos"
-              ? "bg-[var(--brand-primary)] text-white shadow-md shadow-[var(--brand-primary)]/25"
+              ? "bg-[var(--brand-primary)] text-white"
               : "bg-white text-[var(--brand-primary)] border-2 border-[var(--brand-primary)]/30 hover:bg-[var(--brand-primary)]/5"
           }`}
           aria-pressed={activeTab === "casos"}

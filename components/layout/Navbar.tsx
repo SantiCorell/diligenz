@@ -10,7 +10,7 @@ import RegisterFormModal from "@/components/auth/RegisterFormModal";
 
 type SessionRole = "ADMIN" | "BUYER" | "SELLER" | "PROFESSIONAL" | null;
 
-export default function Navbar() {
+export default function Navbar({ clear = false }: { clear?: boolean }) {
   const [inicioOpen, setInicioOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -74,7 +74,7 @@ export default function Navbar() {
 
   return (
     <header className="relative px-4 sm:px-6">
-      <div className="site-navbar-shell relative mx-auto max-w-6xl rounded-full border backdrop-blur-xl">
+      <div className={`site-navbar-shell relative mx-auto max-w-6xl rounded-full border ${clear ? "is-clear" : ""}`}>
       <div className="px-4 sm:px-5">
         <div className="flex h-14 items-center justify-between">
           <Link
@@ -83,7 +83,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
             >
               <Image
-                src="/logo-diligenz-completo.png"
+                src={clear ? "/logo-diligenz-claro.png" : "/logo-diligenz-completo.png"}
                 alt="Diligenz"
                 width={140}
                 height={40}
@@ -93,7 +93,7 @@ export default function Navbar() {
             </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-[var(--brand-dark)]">
+          <nav className={`hidden md:flex items-center gap-5 text-sm font-medium ${clear ? "text-white" : "text-[var(--brand-dark)]"}`}>
             <div
               className="relative group"
               onMouseEnter={() => setInicioOpen(true)}
@@ -101,7 +101,7 @@ export default function Navbar() {
             >
               <button
                 type="button"
-                className="flex items-center gap-1 hover:text-[var(--brand-primary)]"
+                className={`flex items-center gap-1 ${clear ? "hover:text-white/80" : "hover:text-[var(--brand-primary)]"}`}
               >
                 Inicio
                 <span className="text-xs">▼</span>
@@ -119,19 +119,19 @@ export default function Navbar() {
                 </div>
               )}
             </div>
-            <Link href="/companies" className="hover:text-[var(--brand-primary)]">
+            <Link href="/companies" className={clear ? "hover:text-white/80" : "hover:text-[var(--brand-primary)]"}>
               Empresas
             </Link>
-            <Link href="/servicios" className="hover:text-[var(--brand-primary)]">
+            <Link href="/servicios" className={clear ? "hover:text-white/80" : "hover:text-[var(--brand-primary)]"}>
               Servicios
             </Link>
-            <Link href="/sell" className="hover:text-[var(--brand-primary)]">
+            <Link href="/sell" className={clear ? "hover:text-white/80" : "hover:text-[var(--brand-primary)]"}>
               Valorar / Vender
             </Link>
-            <Link href="/blog" className="hover:text-[var(--brand-primary)]">
+            <Link href="/blog" className={clear ? "hover:text-white/80" : "hover:text-[var(--brand-primary)]"}>
               Blog
             </Link>
-            <Link href="/contact" className="hover:text-[var(--brand-primary)]">
+            <Link href="/contact" className={clear ? "hover:text-white/80" : "hover:text-[var(--brand-primary)]"}>
               Contacto
             </Link>
           </nav>
@@ -145,7 +145,11 @@ export default function Navbar() {
               >
                 <button
                   type="button"
-                  className="flex items-center gap-2 rounded-xl border border-[var(--brand-primary)]/20 bg-[var(--brand-surface)] px-3 py-1.5 text-sm font-semibold text-[var(--brand-dark)] transition hover:border-[var(--brand-primary)]/35"
+                  className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 text-sm font-semibold transition ${
+                    clear
+                      ? "border-white/40 bg-transparent text-white hover:bg-white/10"
+                      : "border-[var(--brand-primary)]/20 bg-[var(--brand-surface)] text-[var(--brand-dark)] hover:border-[var(--brand-primary)]/35"
+                  }`}
                   aria-expanded={userMenuOpen}
                   aria-haspopup="true"
                   aria-controls="user-menu-desktop"
@@ -180,12 +184,19 @@ export default function Navbar() {
               </div>
             ) : (
               <>
-                <Link href="/login" className="text-sm font-medium text-[var(--brand-dark)] hover:text-[var(--brand-primary)]">
+                <Link
+                  href="/login"
+                  className={`text-sm font-medium ${clear ? "text-white hover:text-white/80" : "text-[var(--brand-dark)] hover:text-[var(--brand-primary)]"}`}
+                >
                   Iniciar sesión
                 </Link>
                 <Link
                   href="/register"
-                  className="rounded-xl bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+                  className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                    clear
+                      ? "bg-white text-[var(--brand-primary)] hover:bg-white/90"
+                      : "bg-[var(--brand-primary)] text-white hover:opacity-95"
+                  }`}
                 >
                   Crear cuenta
                 </Link>
@@ -196,7 +207,9 @@ export default function Navbar() {
           {/* Hamburger: solo móvil */}
           <button
             type="button"
-            className="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-lg text-[var(--brand-dark)] hover:bg-[var(--brand-surface)]"
+            className={`md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-lg ${
+              clear ? "text-white hover:bg-white/10" : "text-[var(--brand-dark)] hover:bg-[var(--brand-surface)]"
+            }`}
             onClick={() => setMobileMenuOpen((o) => !o)}
             aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={mobileMenuOpen}

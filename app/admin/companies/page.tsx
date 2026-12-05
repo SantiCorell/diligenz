@@ -286,6 +286,11 @@ export default async function AdminCompaniesPage({
           const isOnWeb = Boolean(deal?.published);
           const featuredActive = isFeaturedActive(company.featuredAt);
           const valuation = company.valuations[0];
+          const publishedName = deal
+            ? publicListingName(deal.title, company.name)
+            : company.name;
+          const realName = company.name.trim();
+          const showRealName = realName.length > 0 && realName !== publishedName.trim();
 
           return (
             <div
@@ -294,16 +299,16 @@ export default async function AdminCompaniesPage({
             >
               <div className="min-w-0">
                 <p className="font-semibold text-[var(--foreground)]">
-                  {company.name}
+                  {publishedName}
                   {company.reference ? (
                     <span className="ml-2 font-mono text-xs font-bold text-[var(--brand-primary)]">
                       · {company.reference}
                     </span>
                   ) : null}
                 </p>
-                {deal ? (
-                  <p className="mt-0.5 text-xs font-medium text-[var(--brand-primary)]">
-                    Ficha: {publicListingName(deal.title, company.name)}
+                {showRealName ? (
+                  <p className="mt-0.5 text-xs font-medium text-[var(--foreground)]/70">
+                    Nombre real: {realName}
                   </p>
                 ) : null}
                 <p className="mt-1 text-sm text-[var(--foreground)] opacity-80">

@@ -1,21 +1,24 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Building2,
-  Cpu,
-  Factory,
-  GraduationCap,
-  HardHat,
-  HeartPulse,
   Layers,
   Leaf,
   MonitorSmartphone,
   Plane,
   ShoppingBag,
   Truck,
-  UtensilsCrossed,
   Wheat,
 } from "lucide-react";
 import { PharmacyCross } from "@/components/icons/PharmacyCross";
+import {
+  BrowserCursor,
+  ConstructionMark,
+  ContractPen,
+  ConveyorPackage,
+  GradCap,
+  MedicalBag,
+  PlateFork,
+} from "@/components/icons/sector-marks";
 import {
   LEGACY_SECTOR_OPTIONS,
   PRIMARY_SECTOR_OPTIONS,
@@ -109,16 +112,16 @@ const SURFACE = "#ffffff";
 
 const SECTOR_STYLES: Record<SectorKey, SectorStyleBase> = {
   "tecnologia-software-saas": {
-    icon: Cpu,
-    accent: "#7c3aed",
-    iconBgClass: "bg-violet-100 text-violet-600",
-    tagClass: "bg-violet-50 text-violet-700",
+    icon: BrowserCursor,
+    accent: "#9146FF",
+    iconBgClass: "bg-[#F1ECFF] text-[#9146FF]",
+    tagClass: "bg-[#F1ECFF] text-[#9146FF]",
   },
   "hosteleria-restauracion": {
-    icon: UtensilsCrossed,
-    accent: "#ea580c",
-    iconBgClass: "bg-orange-100 text-orange-600",
-    tagClass: "bg-orange-50 text-orange-700",
+    icon: PlateFork,
+    accent: "#A8482E",
+    iconBgClass: "bg-[#FBEAE3] text-[#A8482E]",
+    tagClass: "bg-[#FBEAE3] text-[#A8482E]",
   },
   "retail-comercio": {
     icon: ShoppingBag,
@@ -127,34 +130,34 @@ const SECTOR_STYLES: Record<SectorKey, SectorStyleBase> = {
     tagClass: "bg-amber-50 text-amber-700",
   },
   "industria-manufactura": {
-    icon: Factory,
-    accent: "#475569",
-    iconBgClass: "bg-slate-100 text-slate-600",
-    tagClass: "bg-slate-50 text-slate-700",
+    icon: ConveyorPackage,
+    accent: "#4A6274",
+    iconBgClass: "bg-[#E9EFF2] text-[#4A6274]",
+    tagClass: "bg-[#E9EFF2] text-[#4A6274]",
   },
   "servicios-profesionales-b2b": {
-    icon: Building2,
-    accent: "#2563eb",
-    iconBgClass: "bg-blue-100 text-blue-600",
-    tagClass: "bg-blue-50 text-blue-700",
+    icon: ContractPen,
+    accent: "#8A6B1E",
+    iconBgClass: "bg-[#FFF6D9] text-[#8A6B1E]",
+    tagClass: "bg-[#FFF6D9] text-[#8A6B1E]",
   },
   "salud-bienestar": {
-    icon: HeartPulse,
-    accent: "#e11d48",
-    iconBgClass: "bg-rose-100 text-rose-600",
-    tagClass: "bg-rose-50 text-rose-700",
+    icon: MedicalBag,
+    accent: "#15767A",
+    iconBgClass: "bg-[#DFF2F1] text-[#15767A]",
+    tagClass: "bg-[#DFF2F1] text-[#15767A]",
   },
   farma: {
     icon: PharmacyCross,
-    accent: "#16a34a",
-    iconBgClass: "bg-green-100 text-green-600",
-    tagClass: "bg-green-50 text-green-700",
+    accent: "#1F8A4C",
+    iconBgClass: "bg-[#E3F7EA] text-[#1F8A4C]",
+    tagClass: "bg-[#E3F7EA] text-[#1F8A4C]",
   },
   "educacion-formacion": {
-    icon: GraduationCap,
-    accent: "#4f46e5",
-    iconBgClass: "bg-indigo-100 text-indigo-600",
-    tagClass: "bg-indigo-50 text-indigo-700",
+    icon: GradCap,
+    accent: "#5C7A34",
+    iconBgClass: "bg-[#F3F9E6] text-[#5C7A34]",
+    tagClass: "bg-[#F3F9E6] text-[#5C7A34]",
   },
   "logistica-transporte": {
     icon: Truck,
@@ -193,10 +196,10 @@ const SECTOR_STYLES: Record<SectorKey, SectorStyleBase> = {
     tagClass: "bg-sky-50 text-sky-700",
   },
   "construccion-infraestructuras": {
-    icon: HardHat,
-    accent: "#ca8a04",
-    iconBgClass: "bg-yellow-100 text-yellow-700",
-    tagClass: "bg-yellow-50 text-yellow-800",
+    icon: ConstructionMark,
+    accent: "#8A6B1E",
+    iconBgClass: "bg-[#F2DFA3] text-[#8A6B1E]",
+    tagClass: "bg-[#F2DFA3] text-[#8A6B1E]",
   },
   "otro-abierto": {
     icon: Layers,
@@ -204,6 +207,30 @@ const SECTOR_STYLES: Record<SectorKey, SectorStyleBase> = {
     iconBgClass: "bg-violet-100 text-violet-600",
     tagClass: "bg-violet-50 text-violet-700",
   },
+};
+
+/** Tarjetas grandes de «Por sector», en el orden en que se recorren. */
+export const SHOWCASE_SECTORS: { slug: string; title: string }[] = [
+  { slug: "farma", title: "Farmacia" },
+  { slug: "industria-manufactura", title: "Industria" },
+  { slug: "servicios-profesionales-b2b", title: "Servicios B2B" },
+  { slug: "tecnologia-software-saas", title: "Tecnología" },
+  { slug: "salud-bienestar", title: "Salud" },
+  { slug: "hosteleria-restauracion", title: "Hostelería" },
+  { slug: "construccion-infraestructuras", title: "Construcción" },
+  { slug: "educacion-formacion", title: "Educación" },
+];
+
+/** Fondo de la tarjeta grande. El icono de la ficha usa el color de la guía. */
+export const SHOWCASE_POSTERS: Record<string, { bg: string; blob: string; ink: string }> = {
+  farma: { bg: "#E3F7EA", blob: "#C5EBD4", ink: "#1F8A4C" },
+  "industria-manufactura": { bg: "#E9EFF2", blob: "#D3DEE5", ink: "#4A6274" },
+  "servicios-profesionales-b2b": { bg: "#FFF6D9", blob: "#F3E7B4", ink: "#8A6B1E" },
+  "tecnologia-software-saas": { bg: "#F1ECFF", blob: "#DDD0FF", ink: "#9146FF" },
+  "salud-bienestar": { bg: "#DFF2F1", blob: "#C5E6E4", ink: "#15767A" },
+  "hosteleria-restauracion": { bg: "#FBEAE3", blob: "#F3D4C8", ink: "#A8482E" },
+  "construccion-infraestructuras": { bg: "#F2DFA3", blob: "#E8CF7C", ink: "#8A6B1E" },
+  "educacion-formacion": { bg: "#F3F9E6", blob: "#E0EECB", ink: "#5C7A34" },
 };
 
 /** Cuatro sectores destacados en home — misma línea visual que CompanyCard */

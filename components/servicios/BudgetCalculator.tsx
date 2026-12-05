@@ -423,7 +423,7 @@ export default function BudgetCalculator({
   }
 
   return (
-    <div className="mx-auto max-w-5xl overflow-hidden rounded-[1.75rem] border border-[var(--brand-primary)]/15 bg-[var(--brand-surface)] shadow-[0_16px_48px_-20px_rgba(145,70,255,0.28)]">
+    <div className="mx-auto max-w-5xl overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white">
       <form
         onSubmit={handleSubmit}
         className="grid lg:grid-cols-[280px_minmax(0,1fr)]"

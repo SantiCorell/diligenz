@@ -19,7 +19,7 @@ export default function BuyerFavoritesList({ favorites }: { favorites: UserFavor
         </p>
         <Link
           href="/companies"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[var(--brand-primary)]/20 transition hover:opacity-95"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--brand-primary)] px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-95"
         >
           <Search className="h-4 w-4" aria-hidden />
           Explorar empresas

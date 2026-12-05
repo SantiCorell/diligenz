@@ -72,7 +72,7 @@ function RestablecerContrasenaForm() {
             />
           </div>
 
-          <div className="page-card page-card-padded shadow-[0_12px_48px_rgba(145,70,255,0.1)]">
+          <div className="page-card page-card-padded">
             <h1 className="text-2xl font-bold text-[var(--brand-primary)] mb-2 text-center">
               Nueva contraseña
             </h1>

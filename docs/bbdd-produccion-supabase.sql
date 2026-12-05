@@ -255,7 +255,7 @@ CREATE TABLE IF NOT EXISTS "ClientService" (
   "contactRequestId" TEXT,
   "title" TEXT NOT NULL,
   "summary" TEXT,
-  "priceEur" INTEGER NOT NULL,
+  "priceEur" DECIMAL(12,2) NOT NULL,
   "documentsUrl" TEXT,
   "invoicesUrl" TEXT,
   "status" "ClientServiceStatus" NOT NULL DEFAULT 'PROPOSAL',
@@ -272,6 +272,7 @@ CREATE TABLE IF NOT EXISTS "ClientServiceStep" (
   "title" TEXT NOT NULL,
   "detail" TEXT,
   "done" BOOLEAN NOT NULL DEFAULT false,
+  "clientComment" TEXT,
   CONSTRAINT "ClientServiceStep_pkey" PRIMARY KEY ("id")
 );
 
@@ -288,6 +289,14 @@ CREATE TABLE IF NOT EXISTS "ClientServiceDocument" (
 
 ALTER TABLE "ClientService" ADD COLUMN IF NOT EXISTS "documentsUrl" TEXT;
 ALTER TABLE "ClientService" ADD COLUMN IF NOT EXISTS "invoicesUrl" TEXT;
+
+-- El panel lee este comentario en cada paso. Sin la columna, la ficha no carga (42703).
+ALTER TABLE "ClientServiceStep" ADD COLUMN IF NOT EXISTS "clientComment" TEXT;
+
+-- El precio ya no es un entero: el admin guarda céntimos.
+ALTER TABLE "ClientService"
+  ALTER COLUMN "priceEur" TYPE DECIMAL(12,2)
+  USING "priceEur"::DECIMAL(12,2);
 
 CREATE UNIQUE INDEX IF NOT EXISTS "ClientService_contactRequestId_key" ON "ClientService"("contactRequestId");
 CREATE INDEX IF NOT EXISTS "ClientService_userId_status_idx" ON "ClientService"("userId", "status");

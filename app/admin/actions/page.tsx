@@ -282,7 +282,12 @@ export default function AdminActionsPage() {
               {listRows.map((row) => (
                 <tr key={row.id} className="cursor-pointer border-t border-slate-100 hover:bg-slate-50" onClick={() => setSelectedId(row.id)}>
                   <td className="px-4 py-3">{row.userName || row.userEmail}</td>
-                  <td className="px-4 py-3">{row.companyName}</td>
+                  <td className="px-4 py-3">
+                    {row.companyReference ? (
+                      <span className="mr-2 font-mono text-xs font-semibold text-[var(--brand-primary)]">#{row.companyReference}</span>
+                    ) : null}
+                    {row.companyName}
+                  </td>
                   <td className="px-4 py-3">{PIPELINE_STATUS_LABELS[row.status]}</td>
                   <td className="px-4 py-3 text-slate-500">{ageLabel(new Date(row.statusUpdatedAt))}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-slate-700">{formatCreatedDate(row.createdAt)}</td>
@@ -318,9 +323,16 @@ export default function AdminActionsPage() {
                           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-100 text-[11px] font-bold text-violet-800">
                             {initials(row.userName, row.userEmail)}
                           </span>
-                          <span className="min-w-0">
+                          <span className="min-w-0 flex-1">
                             <span className="block truncate text-sm font-semibold text-slate-900">{row.userName || row.userEmail}</span>
-                            <span className="block truncate text-xs text-slate-500">{row.companyName}</span>
+                            <span className="mt-0.5 flex items-center gap-1.5">
+                              {row.companyReference ? (
+                                <span className="shrink-0 font-mono text-[10px] font-semibold tracking-tight text-[var(--brand-primary)]">
+                                  #{row.companyReference}
+                                </span>
+                              ) : null}
+                              <span className="min-w-0 truncate text-xs text-slate-500">{row.companyName}</span>
+                            </span>
                           </span>
                         </div>
                         <div className="mt-2 flex flex-wrap gap-1 text-[10px] font-semibold uppercase">

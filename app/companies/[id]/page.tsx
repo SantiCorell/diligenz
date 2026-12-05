@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import ShellLayout from "@/components/layout/ShellLayout";
 import { isMockCompanyId } from "@/lib/mock-companies";
+import { findLocalPreviewCompany } from "@/lib/local-preview-companies";
 import { prisma } from "@/lib/prisma";
 import { getSessionWithUser } from "@/lib/session";
 import { getDashboardAgent } from "@/lib/agents";
@@ -23,6 +24,10 @@ async function getCompanyById(
   viewerId?: string | null
 ): Promise<{ company: CompanyMock; unpublishedPreview: boolean } | null> {
   if (isMockCompanyId(id)) return null;
+  if (process.env.NODE_ENV === "development") {
+    const preview = findLocalPreviewCompany(id);
+    if (preview) return { company: preview, unpublishedPreview: false };
+  }
 
   const company = await prisma.company.findUnique({
     where: { id },

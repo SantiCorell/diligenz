@@ -159,10 +159,10 @@ body {
 @keyframes flow-glow-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(145, 70, 255, 0.25);
+    box-shadow: 0 0 0 0 rgba(145, 70, 255, 0.12);
   }
   50% {
-    box-shadow: 0 0 0 12px rgba(145, 70, 255, 0);
+    box-shadow: 0 0 0 6px rgba(145, 70, 255, 0);
   }
 }
 
@@ -208,10 +208,10 @@ body {
 /* Paso actual: iluminado, uno solo a la vez */
 @keyframes flow-card-current {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(145, 70, 255, 0.2), 0 4px 20px rgba(145, 70, 255, 0.15);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(145, 70, 255, 0.12), 0 8px 28px rgba(145, 70, 255, 0.2);
+    box-shadow: 0 0 0 4px rgba(145, 70, 255, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06);
   }
 }
 
@@ -286,7 +286,7 @@ body {
   }
 }
 
-/* En inicio: morado detrás del header sin envolverlo (no rompe sticky) */
+/* En inicio el morado llega hasta arriba, detrás de las dos barras. */
 .home-purple-backdrop {
   position: absolute;
   top: 0;
@@ -304,6 +304,7 @@ body {
   right: 0;
   z-index: 60;
   width: 100%;
+  background: transparent;
 }
 
 .site-topbar-spacer {
@@ -317,6 +318,7 @@ body {
   z-index: 55;
   width: 100%;
   padding: 0.35rem 0 0.65rem;
+  background: transparent;
 }
 
 .hero-panel-video {
@@ -437,21 +439,25 @@ body {
 }
 
 .site-navbar-shell {
-  border-color: rgb(255 255 255 / 0.45);
-  background: rgb(255 255 255 / 0.9);
-  box-shadow: 0 8px 32px rgb(var(--brand-shadow) / 0.1);
-  backdrop-filter: blur(16px) saturate(1.15);
-  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  border-color: rgb(15 23 42 / 0.08);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+.site-navbar-shell.is-clear {
+  border-color: rgb(255 255 255 / 0.38);
+  background: transparent;
+  box-shadow: none;
 }
 
 /* Barra promocional superior */
 @keyframes topbar-shimmer {
   0%,
   100% {
-    box-shadow: 0 4px 24px rgba(145, 70, 255, 0.12);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   }
   50% {
-    box-shadow: 0 4px 28px rgba(145, 70, 255, 0.22);
+    box-shadow: 0 0 0 3px rgba(145, 70, 255, 0.06);
   }
 }
 
@@ -504,9 +510,8 @@ body {
   border: none;
   opacity: 1;
   box-shadow:
-    0 4px 20px rgb(0 0 0 / 0.08),
-    0 20px 56px rgb(var(--brand-shadow) / 0.14),
-    0 40px 88px rgb(0 0 0 / 0.08);
+    0 1px 2px rgb(15 23 42 / 0.06),
+    0 16px 40px rgb(15 23 42 / 0.08);
   overflow: hidden;
 }
 
@@ -616,19 +621,17 @@ body {
 /* ── Sistema de diseño (web + panel) ── */
 .page-card {
   border-radius: 1rem;
-  border: 1px solid rgb(255 255 255 / 0.5);
-  background: rgb(255 255 255 / 0.45);
-  box-shadow: 0 8px 40px rgb(var(--brand-shadow) / 0.06);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgb(15 23 42 / 0.08);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
 }
 
 .page-card-padded {
   border-radius: 1rem;
-  border: 1px solid rgb(255 255 255 / 0.5);
-  background: rgb(255 255 255 / 0.45);
+  border: 1px solid rgb(15 23 42 / 0.08);
+  background: #ffffff;
   padding: 1.5rem;
-  box-shadow: 0 8px 40px rgb(var(--brand-shadow) / 0.06);
-  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
 }
 
 @media (min-width: 768px) {
@@ -642,9 +645,9 @@ body {
 }
 
 .page-card-interactive:hover {
-  border-color: rgb(var(--brand-shadow) / 0.2);
-  background: rgb(255 255 255 / 0.55);
-  box-shadow: 0 12px 48px rgb(var(--brand-shadow) / 0.1);
+  border-color: rgb(15 23 42 / 0.14);
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.06);
 }
 
 .panel-hero {
@@ -745,7 +748,6 @@ body {
   font-size: 0.875rem;
   font-weight: 600;
   color: white;
-  box-shadow: 0 4px 14px rgb(var(--brand-shadow) / 0.25);
   transition: opacity 0.2s;
 }
 
@@ -758,13 +760,12 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 1px solid rgb(var(--brand-shadow) / 0.2);
-  background: rgb(255 255 255 / 0.5);
+  border: 1px solid rgb(15 23 42 / 0.12);
+  background: #ffffff;
   padding: 0.75rem 1.5rem;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--brand-primary);
-  backdrop-filter: blur(4px);
   transition: background-color 0.2s;
 }
 

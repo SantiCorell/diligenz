@@ -4,7 +4,8 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import CompanyCard from "./CompanyCard";
 import CompaniesFilters, { type CompaniesDetailFilters } from "./CompaniesFilters";
-import PrimarySectorFilter from "./PrimarySectorFilter";
+import SectorShowcase from "./SectorShowcase";
+import { SHOWCASE_SECTORS } from "@/lib/sector-visual";
 import CompaniesResultsBar from "./CompaniesResultsBar";
 import {
   CLEARED_COMPANIES_DETAIL_FILTERS,
@@ -39,7 +40,7 @@ type Props = {
   totalPages: number;
   currentPage: number;
   pageSize: number;
-  sectorCounts: Record<string, number>;
+  showcaseCounts: Record<string, number>;
   catalogTotal: number;
 };
 
@@ -72,7 +73,7 @@ export default function CompaniesGrid({
   totalPages,
   currentPage,
   pageSize,
-  sectorCounts,
+  showcaseCounts,
   catalogTotal,
 }: Props) {
   const router = useRouter();
@@ -177,11 +178,15 @@ export default function CompaniesGrid({
 
   return (
     <div className="space-y-5">
-      <PrimarySectorFilter
-        selectedSector={filters.sector}
-        onSectorChange={(value) => updateFilter("sector", value)}
-        countsBySector={sectorCounts}
-        totalCount={catalogTotal}
+      <SectorShowcase
+        items={SHOWCASE_SECTORS.map((sector) => ({
+          slug: sector.slug,
+          title: sector.title,
+          count: showcaseCounts[sector.slug] ?? 0,
+        }))}
+        total={catalogTotal}
+        selectedSlug={filters.sector}
+        onSelect={(slug) => updateFilter("sector", slug)}
       />
 
       <CompaniesResultsBar

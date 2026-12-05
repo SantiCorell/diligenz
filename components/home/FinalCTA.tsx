@@ -14,7 +14,7 @@ export default function FinalCTA() {
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/register"
-              className="w-full rounded-2xl bg-[var(--brand-primary)] px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:opacity-95 sm:w-auto"
+              className="w-full rounded-2xl bg-[var(--brand-primary)] px-7 py-3.5 text-sm font-semibold text-white transition hover:opacity-95 sm:w-auto"
             >
               Crear cuenta gratuita
             </Link>
