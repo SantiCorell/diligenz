@@ -24,6 +24,13 @@ export default async function DashboardProfilePage() {
   const isBuyer = user.role === "BUYER" || user.role === "ADMIN";
   const isSellerOnly = user.role === "SELLER";
   const isProfessional = user.role === "PROFESSIONAL";
+  const hasOwnDrive = Boolean(user.documentsDriveFolderUrl?.trim());
+  const driveLabel =
+    user.role === "PROFESSIONAL"
+      ? "Drive profesional"
+      : user.role === "SELLER"
+        ? "Drive vendedor"
+        : "Drive comprador";
 
   return (
     <div className="max-w-3xl mx-auto space-y-8">
@@ -51,9 +58,18 @@ export default async function DashboardProfilePage() {
             }
             href="/dashboard/nda"
           />
+          <CheckRow
+            ok={hasOwnDrive}
+            pending={!hasOwnDrive}
+            label={driveLabel}
+            note="Pendiente"
+          />
         </ul>
         <p className="mt-4 text-xs leading-relaxed text-[var(--foreground)]/70">
           Con el mandato firmado, el perfil queda verificado.
+          {!hasOwnDrive
+            ? " El Drive lo prepara el equipo de Diligenz. No tienes que hacer nada."
+            : ""}
         </p>
       </div>
 
@@ -234,11 +250,13 @@ function CheckRow({
   pending,
   label,
   href,
+  note,
 }: {
   ok: boolean;
   pending?: boolean;
   label: string;
   href?: string;
+  note?: string;
 }) {
   return (
     <li className="flex items-center justify-between gap-3">
@@ -246,14 +264,16 @@ function CheckRow({
         <ProfileCheckIndicator state={ok ? "done" : pending ? "pending" : "todo"} />
         <span>{label}</span>
       </span>
-      {!ok && href && (
+      {!ok && href ? (
         <Link
           href={href}
           className="text-xs font-semibold text-[var(--brand-primary)] hover:underline shrink-0"
         >
-          {pending ? "Ver estado" : "Completar"}
+          Completar
         </Link>
-      )}
+      ) : !ok && note ? (
+        <span className="shrink-0 text-xs font-medium text-amber-800">{note}</span>
+      ) : null}
     </li>
   );
 }

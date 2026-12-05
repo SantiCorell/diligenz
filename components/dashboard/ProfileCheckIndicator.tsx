@@ -4,10 +4,10 @@ export default function ProfileCheckIndicator({ state }: { state: ProfileCheckSt
   if (state === "done") {
     return (
       <span
-        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)]/10"
+        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500"
         aria-hidden
       >
-        <span className="text-sm font-bold leading-none text-[var(--brand-primary)]">✓</span>
+        <span className="text-sm font-bold leading-none text-white">✓</span>
       </span>
     );
   }
