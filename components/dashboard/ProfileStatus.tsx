@@ -3,10 +3,10 @@ import ProfileCheckIndicator from "@/components/dashboard/ProfileCheckIndicator"
 
 type Props = {
   ndaSigned: boolean;
-  dniVerified: boolean;
+  dniVerified?: boolean;
   /** Anverso y reverso subidos, aún sin validar por admin */
   dniPendingReview?: boolean;
-  profileComplete: boolean;
+  profileComplete?: boolean;
   userName?: string | null;
   userPhone?: string | null;
   role?: "BUYER" | "SELLER" | "ADMIN" | "PROFESSIONAL";
@@ -17,9 +17,6 @@ type Props = {
 
 export default function ProfileStatus({
   ndaSigned,
-  dniVerified,
-  dniPendingReview = false,
-  profileComplete,
   userName,
   userPhone,
   role,
@@ -36,31 +33,18 @@ export default function ProfileStatus({
       role === "PROFESSIONAL" ||
       role === "ADMIN");
 
+  const mandateLabel =
+    role === "PROFESSIONAL"
+      ? "Acuerdo de colaboración"
+      : role === "SELLER"
+        ? "Mandato de venta"
+        : "Mandato de compra";
+
   const items = [
     {
-      label:
-        role === "PROFESSIONAL"
-          ? "Acuerdo de colaboración firmado"
-          : role === "SELLER"
-            ? "Mandato de venta firmado"
-            : "Mandato de compra firmado",
+      label: mandateLabel,
       ok: ndaSigned,
       action: "/dashboard/nda",
-    },
-    {
-      label: dniVerified
-        ? "DNI validado"
-        : dniPendingReview
-          ? "DNI — pendiente de verificar"
-          : "DNI validado",
-      ok: dniVerified,
-      pending: dniPendingReview,
-      action: "/dashboard/verification",
-    },
-    {
-      label: "Perfil completo",
-      ok: profileComplete,
-      action: "/dashboard/profile",
     },
   ];
 
@@ -71,7 +55,7 @@ export default function ProfileStatus({
     !suppressDetailLink &&
     (role === "BUYER" || role === "PROFESSIONAL" || role === "SELLER");
 
-  const pendingLabels = items.filter((item) => !item.ok).map((item) => item.label.replace(" firmado", "").replace(" validado", ""));
+  const pendingLabels = items.filter((item) => !item.ok).map((item) => item.label);
   const bannerHint =
     pendingLabels.length === 0
       ? "Verificación completa"
@@ -114,7 +98,7 @@ export default function ProfileStatus({
         <div className="h-full rounded-full bg-[var(--brand-primary)]" style={{ width: `${progress}%` }} />
       </div>
       <p className="mb-4 text-sm text-[var(--foreground)]/75">
-        Completa estos pasos para poder solicitar información confidencial a los vendedores.
+        Con el mandato firmado, el perfil queda verificado.
       </p>
       {showProfileWarning && (
         <div
@@ -154,7 +138,7 @@ export default function ProfileStatus({
 
       {showDetailProfileLink && (
         <Link href="/dashboard/profile" className="mt-2 inline-block text-xs font-medium text-[var(--brand-primary)] hover:underline">
-          Ver perfil completo →
+          Ver mi perfil →
         </Link>
       )}
     </div>

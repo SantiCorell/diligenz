@@ -44,25 +44,17 @@ export default async function DashboardProfilePage() {
             ok={user.ndaSigned}
             label={
               user.role === "PROFESSIONAL"
-                ? "Acuerdo de colaboración firmado"
+                ? "Acuerdo de colaboración"
                 : user.role === "SELLER"
-                  ? "Mandato de venta firmado"
-                  : "Mandato de compra firmado"
+                  ? "Mandato de venta"
+                  : "Mandato de compra"
             }
             href="/dashboard/nda"
           />
-          <CheckRow
-            ok={user.dniVerified}
-            pending={dniPendingReview}
-            label={dniPendingReview ? "DNI — pendiente de verificar" : "DNI validado"}
-            href="/dashboard/verification"
-          />
-          <CheckRow
-            ok={profileComplete}
-            label="Perfil completo"
-            href="/dashboard/profile"
-          />
         </ul>
+        <p className="mt-4 text-xs leading-relaxed text-[var(--foreground)]/70">
+          Con el mandato firmado, el perfil queda verificado.
+        </p>
       </div>
 
       <div className="rounded-2xl border border-[var(--brand-primary)]/10 bg-white shadow-md p-6 space-y-2">
@@ -75,7 +67,11 @@ export default async function DashboardProfilePage() {
           initialName={user.name}
           initialPhone={user.phone}
         />
-        <div className="pt-2 border-t border-[var(--brand-primary)]/10">
+        <div className="pt-2 border-t border-[var(--brand-primary)]/10 space-y-2">
+          <p className="flex items-center gap-2.5 text-sm text-[var(--foreground)]">
+            <ProfileCheckIndicator state={profileComplete ? "done" : "todo"} />
+            <span>Perfil completo</span>
+          </p>
           <p className="text-xs text-[var(--foreground)] opacity-65">
             Rol:{" "}
             <span className="font-medium">
@@ -102,14 +98,16 @@ export default async function DashboardProfilePage() {
             >
               Firmar acuerdo / mandato
             </Link>
-            <Link
-              href="/dashboard/verification"
-              className="inline-flex rounded-xl px-5 py-2.5 text-sm font-semibold border-2 border-[var(--brand-primary)]/25 text-[var(--brand-primary)] hover:bg-[var(--brand-primary)]/5"
-            >
-              Verificación DNI
-            </Link>
           </div>
         </div>
+      )}
+
+      {(isSellerOnly || isProfessional || isBuyer) && (
+        <DniDrivePanel
+          driveUrl={user.dniLinkUrl?.trim() || ""}
+          verified={user.dniVerified}
+          pending={dniPendingReview}
+        />
       )}
 
       {isSellerOnly && (
@@ -153,12 +151,6 @@ export default async function DashboardProfilePage() {
         >
           Ir a firmar mandato
         </Link>
-        <Link
-          href="/dashboard/verification"
-          className="text-sm font-semibold text-[var(--brand-primary)] hover:underline"
-        >
-          Verificación DNI
-        </Link>
         {isBuyer && (
           <Link
             href="/dashboard/buyer"
@@ -192,6 +184,47 @@ export default async function DashboardProfilePage() {
           </Link>
         )}
       </div>
+    </div>
+  );
+}
+
+function DniDrivePanel({
+  driveUrl,
+  verified,
+  pending,
+}: {
+  driveUrl: string;
+  verified: boolean;
+  pending: boolean;
+}) {
+  return (
+    <div className="rounded-2xl border border-[var(--brand-primary)]/10 bg-white p-6 shadow-md">
+      <h2 className="text-lg font-semibold text-[var(--brand-primary)]">DNI</h2>
+      {verified ? (
+        <p className="mt-2 text-sm text-[var(--foreground)]">Tu DNI ya está verificado.</p>
+      ) : pending ? (
+        <p className="mt-2 text-sm text-[var(--foreground)]">
+          Hemos recibido el documento. Lo verifica el equipo de Diligenz.
+        </p>
+      ) : (
+        <p className="mt-2 text-sm leading-relaxed text-[var(--foreground)]">
+          Sube el anverso y el reverso en esta carpeta. El equipo de Diligenz verifica el documento.
+        </p>
+      )}
+      {driveUrl ? (
+        <a
+          href={driveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex items-center justify-center rounded-xl bg-[var(--brand-primary)] px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:opacity-95"
+        >
+          Abrir carpeta del DNI →
+        </a>
+      ) : (
+        <p className="mt-4 rounded-xl border border-dashed border-[var(--brand-primary)]/25 bg-[var(--brand-bg)]/60 px-4 py-5 text-sm text-[var(--foreground)]">
+          El enlace aparecerá cuando hayas firmado el mandato.
+        </p>
+      )}
     </div>
   );
 }

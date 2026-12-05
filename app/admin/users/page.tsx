@@ -99,8 +99,9 @@ function UserDeletionRequestBanner({
   );
 }
 
-function profileCompleteEffective(u: UserRow) {
-  return isUserProfileComplete(u);
+/** 1/2 es el mandato. Drive es el segundo paso, 2/2. */
+function verificationStepCount(u: UserRow) {
+  return [u.ndaSigned, u.hasUserDriveFolder].filter(Boolean).length;
 }
 
 function UserNotionToggle({
@@ -1159,8 +1160,7 @@ function AdminUserMobileCard({
   onDelete: (row: UserRow) => void;
   onVerificationSaved: () => void;
 }) {
-  const checksOk =
-    [u.ndaSigned, u.dniVerified, profileCompleteEffective(u)].filter(Boolean).length;
+  const checksOk = verificationStepCount(u);
   const displayName = u.name?.trim() || "—";
   const phoneRaw = u.phone?.trim();
 
@@ -1276,7 +1276,7 @@ function AdminUserMobileCard({
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="rounded-lg bg-violet-100 px-2.5 py-1 text-xs font-semibold text-[var(--brand-dark)]">
-            {checksOk}/3 verificación
+            {checksOk}/2 verificación
           </span>
           {u.hasCompanyDocumentLinks && (
             <span className="text-[10px] uppercase tracking-wide text-emerald-900 font-semibold bg-emerald-100 px-2.5 py-1.5 rounded-lg">
@@ -1967,10 +1967,7 @@ export default function AdminUsersPage() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {users.map((u) => {
-                    const checksOk =
-                      [u.ndaSigned, u.dniVerified, profileCompleteEffective(u)].filter(
-                        Boolean
-                      ).length;
+                    const checksOk = verificationStepCount(u);
                     const displayName = u.name?.trim() || "—";
                     const phoneRaw = u.phone?.trim();
 
@@ -2097,7 +2094,7 @@ export default function AdminUsersPage() {
                           </td>
                           <td className="px-4 py-3.5">
                             <span className="text-xs font-semibold text-slate-700">
-                              {checksOk}/3
+                              {checksOk}/2
                             </span>
                             {u.dniPendingReview && (
                               <span className="ml-2 text-[10px] uppercase tracking-wide text-amber-800 font-semibold">
