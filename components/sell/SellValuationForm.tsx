@@ -91,6 +91,29 @@ function formatMultiple(value: number): string {
   return `${value.toLocaleString("es-ES", { maximumFractionDigits: 1 })}x`;
 }
 
+/** Acepta 1500000, 1.500.000 y 1.500.000,50. Vacío es null. */
+function parseEuroInput(raw: string): number | null {
+  let text = raw.trim().replace(/\s/g, "").replace(/€/g, "");
+  if (!text || text === "-" || text === "+") return null;
+  const negative = text.startsWith("-");
+  if (negative || text.startsWith("+")) text = text.slice(1);
+  const lastComma = text.lastIndexOf(",");
+  const lastDot = text.lastIndexOf(".");
+  if (lastComma >= 0 && lastDot >= 0) {
+    text =
+      lastComma > lastDot
+        ? text.replace(/\./g, "").replace(",", ".")
+        : text.replace(/,/g, "");
+  } else if (lastComma >= 0) {
+    text = /^\d{1,3}(,\d{3})+$/.test(text) ? text.replace(/,/g, "") : text.replace(",", ".");
+  } else if (/^\d{1,3}(\.\d{3})+$/.test(text)) {
+    text = text.replace(/\./g, "");
+  }
+  if (!/^\d+(\.\d+)?$/.test(text)) return null;
+  const value = Number(negative ? `-${text}` : text);
+  return Number.isFinite(value) ? value : null;
+}
+
 function Field({
   id,
   label,
@@ -168,7 +191,14 @@ export default function SellValuationForm({
   }, []);
 
   const scrollToForm = () => {
-    document.getElementById("valoracion")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const target = document.getElementById("valoracion");
+    if (!target) return;
+    const topbar = Number.parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue("--site-topbar-height")
+    );
+    const offset = (Number.isFinite(topbar) ? topbar : 56) + 88;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   };
 
   const validateStep = (index: number): string | null => {
@@ -183,10 +213,18 @@ export default function SellValuationForm({
       if (phoneTrim.replace(/\D/g, "").length < 9) return "Indique un teléfono válido (mínimo 9 dígitos).";
     }
     if (index === 1) {
-      if (!revenue || Number(revenue) <= 0) return "Indique la facturación anual del último ejercicio.";
-      if (ebitda !== "" && !Number.isFinite(Number(ebitda))) return "El EBITDA tiene que ser un número. Puede ser negativo.";
-      if (exerciseResult !== "" && !Number.isFinite(Number(exerciseResult))) {
+      const revenueValue = parseEuroInput(revenue);
+      if (revenueValue == null || revenueValue <= 0) {
+        return "Indique la facturación anual del último ejercicio. Puede escribir 1500000 o 1.500.000.";
+      }
+      if (ebitda.trim() !== "" && parseEuroInput(ebitda) == null) {
+        return "El EBITDA tiene que ser un número. Puede ser negativo.";
+      }
+      if (exerciseResult.trim() !== "" && parseEuroInput(exerciseResult) == null) {
         return "El resultado del ejercicio tiene que ser un número, o déjelo vacío.";
+      }
+      if (employees.trim() !== "" && parseEuroInput(employees) == null) {
+        return "El número de empleados tiene que ser un número, o déjelo vacío.";
       }
     }
     return null;
@@ -195,7 +233,12 @@ export default function SellValuationForm({
   const goNext = () => {
     const message = validateStep(step);
     setError(message);
-    if (message) return;
+    if (message) {
+      window.setTimeout(() => {
+        document.querySelector("[role='alert']")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 0);
+      return;
+    }
     setStep((current) => Math.min(current + 1, STEPS.length - 1));
     scrollToForm();
   };
@@ -208,6 +251,10 @@ export default function SellValuationForm({
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (step < STEPS.length - 1) {
+      goNext();
+      return;
+    }
     for (let index = 0; index < STEPS.length - 1; index += 1) {
       const message = validateStep(index);
       if (message) {
@@ -231,14 +278,15 @@ export default function SellValuationForm({
           sector,
           sectorSubcategory: sectorSubcategory.trim() || undefined,
           location,
-          revenue: Number(revenue),
-          ebitda: ebitda === "" ? null : Number(ebitda),
-          exerciseResult: exerciseResult === "" ? null : Number(exerciseResult),
-          employees: employees === "" ? null : Number(employees),
+          revenue: parseEuroInput(revenue),
+          ebitda: ebitda.trim() === "" ? null : parseEuroInput(ebitda),
+          exerciseResult: exerciseResult.trim() === "" ? null : parseEuroInput(exerciseResult),
+          employees: employees.trim() === "" ? null : parseEuroInput(employees),
           companyType: companyType || undefined,
-          yearsOperating: yearsOperating === "" ? undefined : Number(yearsOperating),
-          revenueGrowthPercent: revenueGrowthPercent === "" ? undefined : Number(revenueGrowthPercent),
-          arr: arr === "" ? undefined : Number(arr),
+          yearsOperating: yearsOperating.trim() === "" ? undefined : parseEuroInput(yearsOperating),
+          revenueGrowthPercent:
+            revenueGrowthPercent.trim() === "" ? undefined : parseEuroInput(revenueGrowthPercent),
+          arr: arr.trim() === "" ? undefined : parseEuroInput(arr),
           website: website.trim() || undefined,
           cnae: cnae.trim() || undefined,
         }),
@@ -362,7 +410,7 @@ export default function SellValuationForm({
                 </div>
               </div>
             ) : (
-              <form onSubmit={submit}>
+              <form noValidate onSubmit={submit}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="text-xs font-semibold text-[#7c4dff]">
                     Paso {step + 1} de {STEPS.length} · {current.label}
@@ -474,15 +522,15 @@ export default function SellValuationForm({
                         id="revenue"
                         label="Facturación anual"
                         required
-                        hint="Ingresos del último ejercicio cerrado, en euros. Sin puntos de miles: 500000."
+                        hint="Ingresos del último ejercicio cerrado, en euros. Vale 1500000 o 1.500.000."
                       >
                         <TrendingUp className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7c4dff]/70" aria-hidden />
                         <input
                           id="revenue"
-                          type="number"
-                          min={1}
+                          type="text"
+                          inputMode="decimal"
                           className={controlClass}
-                          placeholder="Ej. 500000"
+                          placeholder="Ej. 1.500.000"
                           value={revenue}
                           onChange={(event) => setRevenue(event.target.value)}
                         />
@@ -494,9 +542,10 @@ export default function SellValuationForm({
                       >
                         <input
                           id="ebitda"
-                          type="number"
+                          type="text"
+                          inputMode="decimal"
                           className={`${controlClass} pl-4`}
-                          placeholder="Ej. 80000 o -20000"
+                          placeholder="Ej. 80.000 o -20.000"
                           value={ebitda}
                           onChange={(event) => setEbitda(event.target.value)}
                         />
@@ -508,9 +557,10 @@ export default function SellValuationForm({
                       >
                         <input
                           id="exerciseResult"
-                          type="number"
+                          type="text"
+                          inputMode="decimal"
                           className={`${controlClass} pl-4`}
-                          placeholder="Ej. 45000 o -12000"
+                          placeholder="Ej. 45.000 o -12.000"
                           value={exerciseResult}
                           onChange={(event) => setExerciseResult(event.target.value)}
                         />
@@ -519,8 +569,8 @@ export default function SellValuationForm({
                         <Users className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7c4dff]/70" aria-hidden />
                         <input
                           id="employees"
-                          type="number"
-                          min={0}
+                          type="text"
+                          inputMode="numeric"
                           className={controlClass}
                           placeholder="Ej. 10"
                           value={employees}
@@ -550,8 +600,8 @@ export default function SellValuationForm({
                         <Field id="yearsOperating" label="Años operando" hint="Una trayectoria más larga suele estabilizar la banda.">
                           <input
                             id="yearsOperating"
-                            type="number"
-                            min={0}
+                            type="text"
+                            inputMode="decimal"
                             className={`${controlClass} pl-4`}
                             placeholder="Ej. 5"
                             value={yearsOperating}
@@ -561,7 +611,8 @@ export default function SellValuationForm({
                         <Field id="revenueGrowthPercent" label="Crecimiento de facturación" hint="Porcentaje frente al ejercicio anterior. 15 equivale a un 15%.">
                           <input
                             id="revenueGrowthPercent"
-                            type="number"
+                            type="text"
+                            inputMode="decimal"
                             className={`${controlClass} pl-4`}
                             placeholder="Ej. 15"
                             value={revenueGrowthPercent}
@@ -571,8 +622,8 @@ export default function SellValuationForm({
                         <Field id="arr" label="Ingresos recurrentes (ARR)" hint="Cuotas o contratos que se repiten cada año, en euros. Si no aplica, déjelo vacío.">
                           <input
                             id="arr"
-                            type="number"
-                            min={0}
+                            type="text"
+                            inputMode="decimal"
                             className={`${controlClass} pl-4`}
                             placeholder="Ej. 120000"
                             value={arr}
@@ -608,7 +659,8 @@ export default function SellValuationForm({
                           <Globe className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7c4dff]/70" aria-hidden />
                           <input
                             id="website"
-                            type="url"
+                            type="text"
+                            inputMode="url"
                             className={controlClass}
                             placeholder="https://www.ejemplo.com"
                             value={website}
