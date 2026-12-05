@@ -238,7 +238,7 @@ function DniDrivePanel({
         </a>
       ) : (
         <p className="mt-4 rounded-xl border border-dashed border-[var(--brand-primary)]/25 bg-[var(--brand-bg)]/60 px-4 py-5 text-sm text-[var(--foreground)]">
-          El enlace aparecerá cuando hayas firmado el mandato.
+          El enlace aparecerá cuando tu gestor o el equipo de Diligenz lo haya añadido.
         </p>
       )}
     </div>
